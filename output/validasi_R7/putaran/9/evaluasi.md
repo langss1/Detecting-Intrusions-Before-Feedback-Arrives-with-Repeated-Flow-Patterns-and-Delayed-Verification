@@ -1,0 +1,1 @@
+Lolos target gabungan seluruh kelompok. A 94,637/0,096, B 80,580/0,261, NTP dan NetBIOS terkunci 80,129/0,013. NTP sendiri 28,158% karena hitungan paket sangat beragam meski sama-sama aliran UDP tanpa balasan. CI kenaikan B terhadap R3 mencakup nol. Lanjut untuk mengurangi kesenjangan antarjenis banjir. Verifikasi 22 unit putaran 9 lolos.

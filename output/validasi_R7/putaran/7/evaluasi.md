@@ -1,0 +1,1 @@
+Uji ulang SYN eksploratif 99,879% dan FPR 0,896%. Konfirmasi bersyarat dua berkas UDPLag 86,447% dan 84,221%, FPR 0,351% dan 0,688%. C melampaui ambang (1,853%), A turun ke 90,757% karena syarat 32 negatif menahan alarm benar sebelum pembaruan selanjutnya. Banyak kesalahan C dari pertukaran satu paket maju. Lanjut.

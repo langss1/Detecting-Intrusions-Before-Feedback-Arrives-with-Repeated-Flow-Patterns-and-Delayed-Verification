@@ -1,0 +1,4 @@
+family,label
+0,benign
+1,ddos attack-hoic
+2,ddos attack-loic-udp

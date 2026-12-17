@@ -1,0 +1,4 @@
+family,label
+0,benign
+1,ftp-bruteforce
+2,ssh-bruteforce

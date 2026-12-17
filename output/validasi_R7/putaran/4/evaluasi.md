@@ -1,0 +1,1 @@
+Uji 36 konfigurasi ditambah kontrol R6. Hasil output/validasi_R7/hasil/round4.csv. Kunci paket, rentang <=1 dan dukungan 20 menghasilkan recall 96,588% dengan FPR 0,268% gabungan. FPR C 2,878%. Tidak ada konfigurasi baru memenuhi FPR <=1% pada C. Hipotesis berikutnya, blok tunggal tidak cukup untuk menyimpulkan lonjakan berkelanjutan dan dispersi R6 ikut menyumbang alarm.
