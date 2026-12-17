@@ -1,11 +1,22 @@
 cff-version: 1.2.0
-message: "Gunakan metadata ini untuk menyitir kode penelitian."
+message: If you use this software, please cite the archived release.
 type: software
-title: "Deteksi intrusi sebelum umpan balik tersedia"
+title: Detecting Intrusions Before Feedback Arrives with Repeated Flow Patterns and Delayed Verification
 authors:
-  - family-names: Santoso
-    given-names: Faisal Ihsan
-  - family-names: Wicaksono
-    given-names: Gilang Wasis
+- family-names: Santoso
+  given-names: Faisal Ihsan
+- family-names: Wicaksono
+  given-names: Gilang Wasis
 license: MIT
-repository-code: "https://github.com/langss1/Detecting-Intrusions-Before-Feedback-Arrives-with-Repeated-Flow-Patterns-and-Delayed-Verification"
+repository-code: https://github.com/langss1/Detecting-Intrusions-Before-Feedback-Arrives-with-Repeated-Flow-Patterns-and-Delayed-Verification
+version: 1.0.0
+abstract: This software simulates intrusion detection with repeated flow patterns and delayed verification. It compares
+  detection policies on time-ordered traffic and reports pooled and daily recall, false positive rates, and sensitivity
+  to individual days. The package includes Python code, derived decision indicators, and offline checks covering
+  23 evaluation units. The ten-day pooled estimates are exploratory.
+keywords:
+- intrusion detection
+- delayed labels
+- network flows
+- temporal validation
+- burst detection
