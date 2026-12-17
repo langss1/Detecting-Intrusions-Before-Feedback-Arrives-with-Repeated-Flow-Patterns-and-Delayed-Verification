@@ -1,27 +1,62 @@
-# Replikasi deteksi intrusi
+# Intrusion detection replication guide
 
-Jalankan dari folder ekstraksi dengan Python 3.11.7, NumPy, pandas 2.1.3, scikit-learn 1.9.1 dan joblib. Jalankan pemeriksaan integritas di akar repositori sebelum menjalankan skrip. Salin folder jika ingin mempertahankan semua keluaran asli.
+Start with the [repository verification commands](../../README.md). The reference environment used Python 3.11.7, pandas 2.1.3, scikit-learn 1.9.1, NumPy, and joblib. The [requirements file](../../requirements.txt) lists package versions. Run the commands below from `output/validasi_R7` in a separate working copy to preserve the archived outputs.
 
-## Verifikasi tanpa unduh
+## Offline checks
 
-1. Jalankan `python akhir10.py transfer`. Ini membentuk ulang day10.csv, summary10.csv, family10.csv, loo10.csv dan ci10.csv dalam hasil dari masker keputusan. Gunakan CSV putaran 10 untuk membandingkan semua model pada data yang sama. Statistik dihitung ulang dari keluaran biner dan kelompok waktu, tanpa mengulang pelatihan.
-2. Jalankan `python cek10.py` untuk memeriksa keputusan tiap aliran dengan rumus alternatif, agregasi dan jumlah galat. Pengukuran waktu bersifat lokal. Tidak diperlukan koneksi atau layanan eksternal.
-3. Berkas hasil/bukti tanpa akhiran memuat label y, id keluarga numerik ids, prediksi acuan base, hutan berambang tinggi early, hutan mandiri et, hitungan sebaran u dan frekuensi b, serta post (sudah ada pelatihan terkait) dan indeks window per 100 aliran. Akhiran 6, 7, 8, 9 mencatat komponen tiap putaran. Tidak disertakan alamat, cap waktu absolut atau tabel mentah.
+1. Run `python akhir10.py transfer` to reconstruct `day10.csv`, `summary10.csv`, `family10.csv`, `loo10.csv`, and `ci10.csv` under `hasil`. These tables compare policies on the same data using stored decisions and time windows. This step requires no model training.
+2. Run `python cek10.py` to reconstruct individual flow decisions independently and validate error counts and aggregates. Timing measurements depend on the local machine.
 
-## Kamus
+The files in [hasil/bukti](hasil/bukti/) without a round suffix contain labels (`y`), numeric family identifiers (`ids`), baseline predictions (`base`), high-threshold forest alerts (`early`), standalone forest predictions (`et`), port dispersion (`u`), frequency (`b`), prior relevant training status (`post`), and a window index per 100 flows (`window`). Suffixes `_6` through `_10` identify additional components by round. The archive excludes network addresses, absolute timestamps, and raw traffic tables.
 
-- N dan C adalah uji historis UNSW-NB15 dan CICIDS2017, akhiran d untuk pengembangan. Pada C, hari Jumat telah berulang kali ditinjau.
-- A memakai E2 F2 G2 H2 I2 dari 14, 16, 21 Februari, 2 Maret dan 22 Februari 2018. B memakai J7 K7 L7 M7 N7 dari 20, 15, 23, 28 Februari dan 1 Maret. Data A dan B berasal dari CSE-CIC-IDS2018.
-- CICDDoS2019 memakai P9/Q9 untuk Syn dan R9/S9 untuk UDPLag, masing-masing dari 01-12 lalu 03-11. T9/U9 adalah Portmap dan LDAP dari 03-11. V9/W9 adalah DrDoS_NTP dari 01-12 dan NetBIOS dari 03-11. X9 adalah DrDoS_SSDP dari 01-12. Reset memori tiap berkas. Tanggal dapat berulang dan unit tidak dianggap organisasi independen.
-- Kode lama R6, R7, full, final, best, p9, p10 berturut-turut berarti nomor putaran 3, 5, 6, 7, 8, 9, 10 dalam naskah. Nama arsip R7 menunjukkan revisi dokumen. Tabel tambahan round4.csv dan round5.csv memuat penyaringan kandidat. ns10 nf10 nd10 nh10 nu10 meniadakan satu cabang. p9 meniadakan kanal UDP ternormalisasi. carry10 mengembalikan suara beku pindahan, nlocal10 menutup pengecualian lokal dan ncheck10 mematikan verifikasi cabang. vsR6 berarti selisih terhadap putaran 3.
-- Daya tangkap dihitung sebagai 100 TP/(TP+FN). FPR adalah 100 FP/(FP+TN). Biaya per seribu adalah 1000 (3 FN+FP)/n. Makro adalah rerata persentase tak berbobot antarberkas. Interval persentil berasal dari 5.000 sampel berpasangan per jendela 15 menit terisi dalam berkas yang sama, benih 73, dengan penyebut nol dikecualikan. Batas bersyarat ini tidak mengoreksi pemilihan model, korelasi antarjendela atau pengujian berganda.
+## Evaluation groups
 
-## Pengulangan dari data asli
+| Dataset or group | File codes | Interpretation |
+|---|---|---|
+| UNSW-NB15 and CICIDS2017 | N, C | Historical tests. The suffix d denotes development. The Friday data in C were reviewed repeatedly. |
+| CSE-CIC-IDS2018 A | E2, F2, G2, H2, I2 | February 14, February 16, February 21, March 2, February 22, respectively. |
+| CSE-CIC-IDS2018 B | J7, K7, L7, M7, N7 | February 20, February 15, February 23, February 28, March 1, respectively. |
+| CICDDoS2019 | P9/Q9, R9/S9 | SYN and UDPLag, respectively. Each pair covers the 01-12 and 03-11 directories in that order. |
+| CICDDoS2019 | T9, U9 | Portmap and LDAP from 03-11. |
+| CICDDoS2019 | V9, W9, X9 | DrDoS_NTP from 01-12, NetBIOS from 03-11, and DrDoS_SSDP from 01-12. |
 
-Kode implementasi disertakan untuk pemeriksaan. Pengulangan penuh memerlukan data asli dan model dari ruang kerja privat. SHA data publik ada di sumber.txt. Gunakan struktur output/validasi_R7, dengan direktori hasil, input dan raw. Berkas model lokal C_model2.joblib pada output/lanjutan/raw serta input dan skor historis pada output/validasi_R6 diperlukan untuk replikasi dari nol. Dataset dan objek model serial tidak disalin ke paket anonim.
+Memory resets at the start of each file. Dates can recur across files, and multiple files may share network infrastructure.
 
-Letakkan CSV berhuruf J sampai N dan P sampai X di raw sesuai kamus. Jalankan pra.py JKLMN, uji9.py P9 Q9, replayrs.py R9 S9, replaytu.py T9 U9, replayvw.py V9 W9 dan replayx.py X9 memakai Python. Untuk data A dan historis gunakan input serta skor putaran 3 yang sudah tersimpan. Jalankan deteksi.py dan persist.py untuk grid. Jalankan konfirmasi.py untuk N C Cd Nd E2 F2 G2 H2 I2 J7 K7 L7 M7 N7 sebagai argumen terpisah. Gunakan direktori bukti baru untuk membentuk ulang komponen. Jalankan normalisasi.py dengan semua kode berkas sebagai argumen, lalu akhir10.py transfer. Periksa semua kode menggunakan kamus kategori sumber. Jangan memuat objek model dari pihak yang tidak dipercaya.
+## Policies and metrics
 
-Pembagian beban, penguncian dan hasil negatif tercatat di putaran. 
+The directory name R7 refers to the manuscript revision. In the tables, `R6`, `R7`, `full`, `final`, `best`, `p9`, and `p10` correspond to rounds 3, 5, 6, 7, 8, 9, and 10. The files [round4.csv](hasil/round4.csv) and [round5.csv](hasil/round5.csv) record candidate screening.
 
-Catatan statistik. Hanya ada satu jendela SSDP. Persentil bootstrap identik pada baris ssdp merupakan degenerasi, jangan gunakan sebagai interval ketidakpastian. Presisi kosong bila tidak ada alarm. Seri 10 menggunakan hasil akhir dengan penanganan penyebut nol pada pembanding. lock10.sha256 merujuk versi prakoreksi tersebut. lock9.sha256 merujuk komponen sampai putaran 9. Ukuran sampel per berkas tercantum dalam day10.csv.
+- Each of `ns10`, `nf10`, `nd10`, `nh10`, and `nu10` removes one branch. The `p9` policy omits the normalized UDP channel.
+- The `carry10` policy restores the transferred frozen vote. The `nlocal10` policy disables the local exception. The `ncheck10` policy disables branch verification.
+- The suffix `vsR6` denotes a difference relative to round 3.
+
+Recall is `100 × TP / (TP + FN)`. The false positive rate is `100 × FP / (FP + TN)`. Cost per 1,000 flows is `1000 × (3 FN + FP) / n`. The macro average gives each file equal weight. Precision is blank when there are no alerts.
+
+Percentile intervals use 5,000 paired bootstrap draws over populated 15-minute windows within each file, with seed 73. Estimates with zero denominators are excluded. These conditional intervals do not account for model selection, dependence between windows, or multiple comparisons. SSDP has only one window. Its identical bootstrap percentiles provide no estimate of uncertainty.
+
+## Rebuilding from original data
+
+This separate workflow requires the original datasets, the local baseline model `output/lanjutan/raw/C_model2.joblib`, and historical inputs and scores from `output/validasi_R6`. See [baseline training](../lanjutan/README.md) and the [source checksums](sumber.txt). Only load trusted model files.
+
+1. Prepare `hasil`, `input`, and `raw` in a working copy of this directory. Use a fresh `hasil/bukti` directory to rebuild the decision components. Place CSV files J through N and P through X in `raw` according to the table above. Verify the source category mappings.
+2. For group A and the historical tests, use the round 3 inputs and scores. Run the following processing steps for the additional files.
+
+```sh
+python pra.py JKLMN
+python uji9.py P9 Q9
+python replayrs.py R9 S9
+python replaytu.py T9 U9
+python replayvw.py V9 W9
+python replayx.py X9
+```
+
+3. To reproduce candidate screening, run `python deteksi.py` and `python persist.py`. Rebuild the components and calculate the round 10 results with the following commands.
+
+```sh
+python konfirmasi.py N C Cd Nd E2 F2 G2 H2 I2 J7 K7 L7 M7 N7
+python normalisasi.py N C Cd Nd E2 F2 G2 H2 I2 J7 K7 L7 M7 N7 P9 Q9 R9 S9 T9 U9 V9 W9 X9
+python akhir10.py transfer
+python cek10.py
+```
+
+The [round records](putaran/) document workload, policy selection, and negative results in Indonesian. The [round 9 hashes](lock9.sha256) cover components through round 9. The [round 10 hashes](lock10.sha256) predate the correction for zero denominators in comparator metrics. Use [day10.csv](hasil/day10.csv) for file sizes in flows.

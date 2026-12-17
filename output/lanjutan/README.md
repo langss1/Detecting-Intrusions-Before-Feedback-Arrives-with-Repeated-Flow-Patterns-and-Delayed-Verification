@@ -1,8 +1,12 @@
-# Pelatihan acuan IDS
+# IDS baseline training
 
-Kerjakan di salinan terpisah agar arsip acuan utuh. Untuk jaringan, buat direktori raw dan bukti baru. Pertahankan hanya kalibrasi.npy dan layanan.npy di bukti untuk simulasi. Sediakan tabel publik Network-Flows/UNSW_Flow.parquet dan Network-Flows/CICIDS_Flow.parquet sebagai raw/N.parquet dan raw/C.parquet. Cocokkan SHA-256 dengan bukti/sumber.csv. Skrip ambil.py dapat mengambil dua berkas publik setelah direktori raw dibuat. Gunakan OPENBLAS_NUM_THREADS=1 dan OMP_NUM_THREADS=2. Jalankan tahap pengembangan terlebih dahulu karena tahap uji memuat model hasil tahap tersebut.
+Use a separate working copy. Run the following steps from `output/lanjutan`. The [offline verification procedure](../../README.md) runs independently of this training workflow.
 
-```
+1. Prepare fresh `raw` and `bukti` directories. Copy only `kalibrasi.npy` and `layanan.npy` from the archived evidence into the new `bukti` directory for the simulation.
+2. Place `Network-Flows/UNSW_Flow.parquet` at `raw/N.parquet` and `Network-Flows/CICIDS_Flow.parquet` at `raw/C.parquet`. Alternatively, run `python ambil.py` to download the two public files. Verify both SHA-256 hashes against the [source manifest](bukti/sumber.csv).
+3. Set the environment variables `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=2`. Run the development stage (`dev`) first. The test stage (`uji`) loads models trained during development.
+
+```sh
 python siapkan.py N C
 python latih.py N C
 python perbarui.py dev N C
@@ -19,3 +23,4 @@ python cek_kausal.py
 python waktu.py
 ```
 
+See the [replication guide](../validasi_R7/BACA.md) for the later evaluation stages.
