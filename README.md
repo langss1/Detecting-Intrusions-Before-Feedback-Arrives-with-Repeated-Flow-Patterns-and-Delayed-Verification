@@ -2,7 +2,7 @@
 
 **Faisal Ihsan Santoso and Gilang Wasis Wicaksono**
 
-This simulation tests whether repeated flow patterns help detect attacks before verified labels arrive. The detector processes blocks of 100 consecutive flows and requests labels for two randomly selected flows per block. On the CIC datasets, verification takes 300 seconds plus a 60-second guard interval. Once issued, each decision remains fixed.
+This repository archives a delayed-label intrusion detection study. The reanalysis measures which attacks are detected before the first model update using their attack family. A verified label can arrive before that update. The detector processes blocks of 100 consecutive flows and requests labels for two randomly selected flows per block. On the CIC datasets, verification takes 300 seconds plus a 60-second guard interval. Once issued, each decision remains fixed.
 
 ## Main results
 
@@ -16,6 +16,20 @@ This simulation tests whether repeated flow patterns help detect attacks before 
 The first locked test on B exceeded the 1% false positive target. Subsequent revisions used B, so the pooled results are exploratory. **Mean daily recall was 63.34%**. Infiltration and web attacks remained difficult to detect. The reserved SSDP file contained one time window with 763 benign flows and five false alarms. Its results are descriptive.
 
 [Summary](output/validasi_R7/hasil/summary10.csv) · [Daily results](output/validasi_R7/hasil/day10.csv) · [Attack families](output/validasi_R7/hasil/family10.csv) · [Intervals](output/validasi_R7/hasil/ci10.csv) · [Sensitivity analysis](output/validasi_R7/hasil/loo10.csv)
+
+## Reproduce the paper's reanalysis
+
+Run [reanalysis.py](reanalysis.py) from the repository root with Python 3.11 or later. It uses the standard library and the five archived CSV files linked above. No downloads or model training are required.
+
+```sh
+python3 reanalysis.py
+```
+
+- **RQ1.** R5 was fixed before evaluation on B. R10 was revised after inspecting B. The table reports recall, false positive rate and false alarm counts for both policies and the earlier R3 comparator.
+- **RQ2.** A pre-fit attack occurs before the first model update using its family, including families never used in training. Other feedback may already be available. R10 detected 768,751 of 886,069 such attacks. Of these hits, 767,694 disappear when the repetition signal is excluded from the saved decisions. February 16 and 21 account for 91.34% of those repetition-only hits.
+- **RQ3.** On B, R10 exceeds R3 in pooled recall (80.59% vs. 74.22%). Equal weighting of days reverses the ordering (45.19% vs. 45.62%). The script checks all five leave-one-day-out differences against the archive and reads the existing paired bootstrap interval for the pooled difference.
+
+In the CSV files, `R6`, `R7` and `p10` denote R3, R5 and R10. To export daily counts and policy comparisons, run `python3 reanalysis.py --output-dir ../ids-tables` with a new directory. This produces `ids_prefit.csv` and `ids_weights.csv` without modifying the archive. For the original replay and audits, see the instructions below.
 
 ## Reproduce the results offline
 
